@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spa Portfolio</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+<nav>
+<ul>
+<li><a href="{{ url_for('index') }}">Home</a></li>
+<li><a href="{{ url_for('portfolio') }}">Gallery</a></li>
+<li><a href="{{ url_for('services') }}">Services</a></li>
+<li><a href="{{ url_for('testimonials') }}">Testimonials</a></li>
+<li><a href="{{ url_for('contact') }}">Contact</a></li>
+</ul>
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>
+

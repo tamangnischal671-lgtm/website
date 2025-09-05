@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="gallery-section">
+<h2>Our Spa Gallery</h2>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="{{ url_for('static',filename='images/spa1.jpg') }}" alt="Spa1"></div>
+<div class="gallery-item"><img src="{{ url_for('static',filename='images/spa2.jpg') }}" alt="Spa2"></div>
+<div class="gallery-item"><img src="{{ url_for('static',filename='images/spa3.jpg') }}" alt="Spa3"></div>
+<div class="gallery-item"><img src="{{ url_for('static',filename='images/spa4.jpg') }}" alt="Spa4"></div>
+</div>
+</section>
+{% endblock %}
+
