@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="id-results-section">
+    <h2>Extracted ID Card Information</h2>
+    
+    <div class="results-container">
+        {% if extracted_info %}
+            <div class="extracted-info">
+                <h3>Extracted Information:</h3>
+                <div class="info-grid">
+                    {% if extracted_info.name %}
+                        <div class="info-item">
+                            <label>Name:</label>
+                            <span>{{ extracted_info.name }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if extracted_info.id_number %}
+                        <div class="info-item">
+                            <label>ID Number:</label>
+                            <span>{{ extracted_info.id_number }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if extracted_info.dob %}
+                        <div class="info-item">
+                            <label>Date of Birth:</label>
+                            <span>{{ extracted_info.dob }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if extracted_info.address %}
+                        <div class="info-item">
+                            <label>Address:</label>
+                            <span>{{ extracted_info.address }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if extracted_info.phone %}
+                        <div class="info-item">
+                            <label>Phone:</label>
+                            <span>{{ extracted_info.phone }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if extracted_info.email %}
+                        <div class="info-item">
+                            <label>Email:</label>
+                            <span>{{ extracted_info.email }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    {% if not extracted_info %}
+                        <div class="no-info">
+                            <p>No structured information could be extracted from the ID card.</p>
+                            <p>Please check the raw text below for manually extracting information.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+        
+        {% if raw_text %}
+            <div class="raw-text">
+                <h3>Raw OCR Text:</h3>
+                <div class="text-content">
+                    {{ raw_text|replace('\n', '<br>')|safe }}
+                </div>
+            </div>
+        {% endif %}
+        
+        <div class="actions">
+            <a href="{{ url_for('id_card_extract') }}" class="btn btn-primary">Extract Another ID</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.id-results-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.results-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.extracted-info {
+    margin-bottom: 30px;
+}
+
+.extracted-info h3 {
+    color: #333;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.info-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid #007bff;
+}
+
+.info-item label {
+    font-weight: bold;
+    color: #333;
+    min-width: 120px;
+    margin-right: 15px;
+}
+
+.info-item span {
+    color: #555;
+    flex: 1;
+}
+
+.no-info {
+    text-align: center;
+    padding: 30px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 5px;
+    color: #856404;
+}
+
+.raw-text {
+    margin-bottom: 30px;
+}
+
+.raw-text h3 {
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #28a745;
+    padding-bottom: 10px;
+}
+
+.text-content {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+    font-family: monospace;
+    white-space: pre-wrap;
+    max-height: 300px;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 0 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+</style>
+{% endblock %}
