@@ -38,7 +38,7 @@ def preprocess_image(image_path):
     
     # Remove noise with morphological operations
     kernel = np.ones((1,1), np.uint8)
-    opening = cv2.morphologyEx(thresh, cv2.MORPH_OPENING, kernel)
+    opening = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
     
     # Resize image if it's too small
     height, width = opening.shape
